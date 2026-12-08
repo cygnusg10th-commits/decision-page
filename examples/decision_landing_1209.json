@@ -1,0 +1,23 @@
+{
+  "title": "Landing page — agent questions",
+  "items": [
+    {"group": "Design (design agent)",
+     "title": "Hero layout",
+     "desc": "The design agent made two hero layouts for the landing page. It will build the rest of the page in the layout you pick.",
+     "images": [["img/hero_a.svg", "A: picture left, text right"], ["img/hero_b.svg", "B: text over full-width picture"]],
+     "options": ["(recommended) A: picture left, text right", "B: text over full-width picture"]},
+    {"group": "Design (design agent)",
+     "title": "Main button color",
+     "desc": "Used on every call-to-action button.",
+     "images": [["img/buttons.svg", "Three candidates"]],
+     "options": ["(recommended) Blue", "Green", "Orange"]},
+    {"group": "Backend (API agent)",
+     "title": "Sign-up rate limit",
+     "desc": "The API agent needs a limit before it writes the sign-up endpoint. A lower limit blocks more bots but can annoy real users on shared Wi-Fi.",
+     "options": ["(recommended) 5 sign-ups per IP per hour", "20 per IP per hour", "No limit for now"]},
+    {"group": "Tests (test agent)",
+     "title": "3 flaky end-to-end tests",
+     "desc": "checkout.spec, login.spec and search.spec fail about 1 run in 10. The test agent can fix them now (about 1 hour) or mark them and move on.",
+     "options": ["(recommended) Fix now", "Mark as flaky and fix next week", "Delete them"]}
+  ]
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보고서 작업 — 작업자 질문</title><style>:root{color-scheme:light dark}
+body{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;max-width:1150px;margin:24px auto;padding:0 16px;line-height:1.55}
+h1{font-size:22px;border-bottom:2px solid currentColor;padding-bottom:6px}h2{font-size:18px;margin-top:34px;background:rgba(120,140,170,.15);padding:6px 10px}
+.q{border:1px solid rgba(128,128,128,.45);border-radius:6px;padding:12px 16px;margin:14px 0}.q.ok{border-left:5px solid #2e7d32}.q h3{margin:0 0 4px;font-size:16px}.d{opacity:.85;margin:4px 0 10px;white-space:pre-line}
+.imgs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.imgs figure{margin:0;text-align:center}.imgs img{max-height:230px;max-width:min(340px,100%);border:1px solid #ddd;background:#fff;cursor:zoom-in}
+figcaption{font-size:13px;opacity:.8}.opt{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px}.opt label{cursor:pointer}.rec{font-weight:600}
+textarea{width:100%;box-sizing:border-box;height:46px;margin-top:6px;font:inherit}.sheet{font-size:13px}
+.note{background:rgba(255,200,60,.15);border:1px solid rgba(220,170,40,.6);padding:8px 12px;border-radius:6px}.miss{color:#c62828}
+#bar{position:sticky;top:0;background:Canvas;padding:6px 0;z-index:1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#out{width:100%;height:220px}button{font-size:15px;padding:6px 16px;margin:4px 0;cursor:pointer}#msg{font-size:13px}</style></head><body>
+<h1>정할 것 — 보고서 작업 — 작업자 질문</h1><p class="note">항목마다 고르고 필요하면 메모를 적은 뒤, 맨 아래 <b>[결정 모으기]</b> → <b>[복사]</b>로 대화창에 붙여 주세요. 그림을 누르면 원본 크기로 열립니다.</p>
+<div id="bar"><b id="cnt"></b><button onclick="recAll()">추천 안 모두 고르기</button></div>
+<h2>자료 조사 작업자</h2>
+<div class="q" data-n="1" data-t="통계 기준 연도"><h3>1. 통계 기준 연도</h3><div class="d">공개 통계가 2024년 확정치와 2025년 잠정치 두 가지가 있습니다. 표와 그래프를 어느 쪽으로 만들지 정해야 합니다.</div><div class="imgs">
+</div><div class="opt">
+<label class=rec><input type="radio" name="q1" value="(추천) 2024년 확정치로 쓰고 2025년 잠정치는 각주로" data-rec> (추천) 2024년 확정치로 쓰고 2025년 잠정치는 각주로</label>
+<label><input type="radio" name="q1" value="2025년 잠정치로 씀"> 2025년 잠정치로 씀</label>
+</div><textarea placeholder="메모(선택)"></textarea>
+</div>
+<h2>그림 작업자</h2>
+<div class="q" data-n="2" data-t="표지 그림"><h3>2. 표지 그림</h3><div class="d">표지에 넣을 그림 두 안입니다.</div><div class="imgs">
+<figure><a href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzk5OSIvPjxyZWN0IHg9IjE2IiB5PSIzMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIHJ4PSI4IiBmaWxsPSIjY2ZkOGUzIi8+PHBhdGggZD0iTTMwIDE1MCBMNzAgOTUgTDEwMCAxMzAgTDEyMCAxMTAgTDE0NSAxNTAgWiIgZmlsbD0iIzhmYTNiYiIvPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjYwIiByPSIxMiIgZmlsbD0iI2YyYzE0ZSIvPjxyZWN0IHg9IjE3NiIgeT0iNTAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjMzMzIi8+PHJlY3QgeD0iMTc2IiB5PSI3NiIgd2lkdGg9IjExMCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9IjE3NiIgeT0iOTAiIHdpZHRoPSI5NSIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9IjE3NiIgeT0iMTIwIiB3aWR0aD0iNzAiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzJmNmZkNiIvPjwvc3ZnPgo=" target="_blank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzk5OSIvPjxyZWN0IHg9IjE2IiB5PSIzMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIHJ4PSI4IiBmaWxsPSIjY2ZkOGUzIi8+PHBhdGggZD0iTTMwIDE1MCBMNzAgOTUgTDEwMCAxMzAgTDEyMCAxMTAgTDE0NSAxNTAgWiIgZmlsbD0iIzhmYTNiYiIvPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjYwIiByPSIxMiIgZmlsbD0iI2YyYzE0ZSIvPjxyZWN0IHg9IjE3NiIgeT0iNTAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjMzMzIi8+PHJlY3QgeD0iMTc2IiB5PSI3NiIgd2lkdGg9IjExMCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9IjE3NiIgeT0iOTAiIHdpZHRoPSI5NSIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9IjE3NiIgeT0iMTIwIiB3aWR0aD0iNzAiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzJmNmZkNiIvPjwvc3ZnPgo=" alt="가안"></a><figcaption>가안</figcaption></figure>
+<figure><a href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjZmQ4ZTMiIHN0cm9rZT0iIzk5OSIvPjxwYXRoIGQ9Ik0wIDIwMCBMOTAgOTAgTDE1MCAxNjAgTDIwMCAxMjAgTDMyMCAyMDAgWiIgZmlsbD0iIzhmYTNiYiIvPjxjaXJjbGUgY3g9IjI2MCIgY3k9IjUwIiByPSIxOCIgZmlsbD0iI2YyYzE0ZSIvPjxyZWN0IHg9IjgwIiB5PSI2MCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSI5NSIgeT0iODgiIHdpZHRoPSIxMzAiIGhlaWdodD0iOCIgcng9IjMiIGZpbGw9IiM1NTUiLz48cmVjdCB4PSIxMjUiIHk9IjExMiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMyZjZmZDYiLz48L3N2Zz4K" target="_blank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjZmQ4ZTMiIHN0cm9rZT0iIzk5OSIvPjxwYXRoIGQ9Ik0wIDIwMCBMOTAgOTAgTDE1MCAxNjAgTDIwMCAxMjAgTDMyMCAyMDAgWiIgZmlsbD0iIzhmYTNiYiIvPjxjaXJjbGUgY3g9IjI2MCIgY3k9IjUwIiByPSIxOCIgZmlsbD0iI2YyYzE0ZSIvPjxyZWN0IHg9IjgwIiB5PSI2MCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSI5NSIgeT0iODgiIHdpZHRoPSIxMzAiIGhlaWdodD0iOCIgcng9IjMiIGZpbGw9IiM1NTUiLz48cmVjdCB4PSIxMjUiIHk9IjExMiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMyZjZmZDYiLz48L3N2Zz4K" alt="나안"></a><figcaption>나안</figcaption></figure>
+</div><div class="opt">
+<label class=rec><input type="radio" name="q2" value="(추천) 가안" data-rec> (추천) 가안</label>
+<label><input type="radio" name="q2" value="나안"> 나안</label>
+<label><input type="radio" name="q2" value="둘 다 아님(메모에 요청)"> 둘 다 아님(메모에 요청)</label>
+</div><textarea placeholder="메모(선택)"></textarea>
+</div>
+<h2>결정 모으기</h2><button onclick="collect()">결정 모으기</button> <button onclick="copyOut()">복사</button> <span id="msg"></span><textarea id="out"></textarea><script>const T={"done": "고름", "none": "(고르지 않음)", "memo": "메모", "copied": "복사했습니다", "copy_fail": "복사가 막혔습니다 — 글을 직접 골라 복사해 주세요"};
+function upd(){const qs=[...document.querySelectorAll('.q')];let k=0;qs.forEach(q=>{const ok=!!q.querySelector('input:checked');q.classList.toggle('ok',ok);if(ok)k++;});document.getElementById('cnt').textContent=k+' / '+qs.length+' '+T.done;}
+function recAll(){document.querySelectorAll('.q').forEach(q=>{if(q.querySelector('input:checked'))return;const r=q.querySelector('input[data-rec]');if(r)r.checked=true;});upd();}
+function collect(){let s=['['+document.title+']'];document.querySelectorAll('.q').forEach(q=>{const r=q.querySelector('input:checked');const m=q.querySelector('textarea').value.trim();s.push(q.dataset.n+'. '+q.dataset.t+': '+(r?r.value:T.none)+(m?' / '+T.memo+': '+m:''));});const o=document.getElementById('out');o.value=s.join('\n');return o;}
+async function copyOut(){const o=collect();try{await navigator.clipboard.writeText(o.value);msg(T.copied);}catch(e){o.focus();o.select();try{document.execCommand('copy')?msg(T.copied):msg(T.copy_fail);}catch(e2){msg(T.copy_fail);}}}
+function msg(t){document.getElementById('msg').textContent=t;}
+document.addEventListener('change',upd);upd();</script></body></html>
