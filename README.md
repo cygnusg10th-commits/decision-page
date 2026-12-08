@@ -24,6 +24,21 @@ Each agent stops and asks a question. The questions arrive one at a time, mixed 
 
 It is less useful for a single quick question. Claude Code's built-in question prompt is faster for that (see below).
 
+## Honest notes
+
+- **Where it came from.** I run many Claude Code agents in parallel on a long production project. The agents' questions piled up faster than I could answer them in the terminal, so I started having them write the questions to files and answering them all at once on one page. This repo is that tool with the project-specific parts taken out.
+- **How it was made.** Written with Claude Code (Claude is listed as a contributor because of that). I have used it every day for my own work, but it is a small personal tool, not a product.
+- **What was tested.** Windows 11, Python 3.12, Chrome. On the example files I checked the page, the validation (wrong number of options is rejected), "Pick all recommended" → "Collect", and `install.py`. **Not tested:** macOS, Linux, Safari, Firefox. There are no automated tests yet.
+- **Known limits.**
+  - The page is static. If an agent writes a new decision file after you open the page, run `/decide` again.
+  - "Copy" can be blocked in some embedded viewers. Then select the text in the box and copy it by hand.
+  - `--embed` makes the HTML as big as all the images together.
+  - It only collects and shows questions. Whether the agents actually wait for the answer and follow it depends on your instructions to them (see "Tell your agents to use it").
+  - "Pick all recommended" is fast, but it makes it easy to approve without reading. Use it when you trust the recommendations.
+- **Comparison table below.** Based on the question tool as it appears in Claude Code 2.1.339. Claude Code changes quickly, so this may go out of date.
+
+Issues and pull requests are welcome.
+
 ## How it compares to what Claude Code already has
 
 Checked with Claude Code 2.1.339:
@@ -38,7 +53,7 @@ Checked with Claude Code 2.1.339:
 | Timing | The agent waits for your answer now | Agents write questions and keep working on other things; you answer when you're ready |
 | Record | Stays in the chat | Numbered text you paste into your notes |
 
-Claude Code does not have a built-in command that collects pending questions from many agents into one page. That gap is what this tool fills.
+As far as I could find, Claude Code has no built-in command that collects pending questions from many agents into one page. This tool is for that.
 
 ## Install
 
