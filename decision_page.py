@@ -43,14 +43,16 @@ SEARCH_DIRS = ("decisions", "design", ".")
 REC_MARKS = ("(recommended)", "(추천)")
 
 TEXT = {
-    "en": {"head": "Decisions to make", "note": "Pick an option for each item (add a note if needed), then press <b>Collect</b> and <b>Copy</b>, and paste the text into your chat. Click an image to open it full size.",
+    "en": {"head": "Decisions to make", "note": "Pick an option for each item (add a note if needed), then press <b>Collect</b> and <b>Copy</b>, and paste the text into your chat. Click an image to enlarge it (click again to zoom in or out; Ctrl+wheel or +/− to change size).",
            "missing": "file not found", "note_ph": "Note (optional)", "sheet": "Full sheet", "collect": "Collect", "copy": "Copy",
            "rec_all": "Pick all recommended", "none": "(not chosen)", "memo": "note", "done": "decided", "collect_h": "Collect decisions",
-           "copied": "Copied", "copy_fail": "Copy blocked - select the text and copy it by hand", "other": "Other"},
-    "ko": {"head": "정할 것", "note": "항목마다 고르고 필요하면 메모를 적은 뒤, 맨 아래 <b>[결정 모으기]</b> → <b>[복사]</b>로 대화창에 붙여 주세요. 그림을 누르면 원본 크기로 열립니다.",
+           "copied": "Copied", "copy_fail": "Copy blocked - select the text and copy it by hand", "other": "Other",
+           "fit": "Fit", "close": "Close"},
+    "ko": {"head": "정할 것", "note": "항목마다 고르고 필요하면 메모를 적은 뒤, 맨 아래 <b>[결정 모으기]</b> → <b>[복사]</b>로 대화창에 붙여 주세요. 그림을 누르면 크게 볼 수 있습니다(다시 누르면 확대/맞춤, Ctrl+휠이나 +/− 로 배율).",
            "missing": "파일 없음", "note_ph": "메모(선택)", "sheet": "전체 시트", "collect": "결정 모으기", "copy": "복사",
            "rec_all": "추천 안 모두 고르기", "none": "(고르지 않음)", "memo": "메모", "done": "고름", "collect_h": "결정 모으기",
-           "copied": "복사했습니다", "copy_fail": "복사가 막혔습니다 — 글을 직접 골라 복사해 주세요", "other": "기타"},
+           "copied": "복사했습니다", "copy_fail": "복사가 막혔습니다 — 글을 직접 골라 복사해 주세요", "other": "기타",
+           "fit": "화면 맞춤", "close": "닫기"},
 }
 
 CSS = """:root{color-scheme:light dark}
@@ -62,7 +64,10 @@ figcaption{font-size:13px;opacity:.8}.opt{margin-top:10px;display:flex;flex-wrap
 textarea{width:100%;box-sizing:border-box;height:46px;margin-top:6px;font:inherit}.sheet{font-size:13px}
 .note{background:rgba(255,200,60,.15);border:1px solid rgba(220,170,40,.6);padding:8px 12px;border-radius:6px}.miss{color:#c62828}
 #bar{position:sticky;top:0;background:Canvas;padding:6px 0;z-index:1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#out{width:100%;height:220px}button{font-size:15px;padding:6px 16px;margin:4px 0;cursor:pointer}#msg{font-size:13px}"""
+#out{width:100%;height:220px}button{font-size:15px;padding:6px 16px;margin:4px 0;cursor:pointer}#msg{font-size:13px}
+#lb{position:fixed;inset:0;background:#222;z-index:9;display:none;flex-direction:column}#lb.on{display:flex}
+#lbbar{display:flex;gap:6px;padding:6px;flex-wrap:wrap;align-items:center;color:#fff}#lbbar button{margin:0;min-width:44px;min-height:40px}#lbcap{flex:1;font-size:14px}
+#lbbox{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}#lbimg{display:block;margin:0 auto;background:#fff;cursor:zoom-in}"""
 
 JS = """const T=%s;
 function upd(){const qs=[...document.querySelectorAll('.q')];let k=0;qs.forEach(q=>{const ok=!!q.querySelector('input:checked');q.classList.toggle('ok',ok);if(ok)k++;});document.getElementById('cnt').textContent=k+' / '+qs.length+' '+T.done;}
@@ -70,7 +75,16 @@ function recAll(){document.querySelectorAll('.q').forEach(q=>{if(q.querySelector
 function collect(){let s=['['+document.title+']'];document.querySelectorAll('.q').forEach(q=>{const r=q.querySelector('input:checked');const m=q.querySelector('textarea').value.trim();s.push(q.dataset.n+'. '+q.dataset.t+': '+(r?r.value:T.none)+(m?' / '+T.memo+': '+m:''));});const o=document.getElementById('out');o.value=s.join('\\n');return o;}
 async function copyOut(){const o=collect();try{await navigator.clipboard.writeText(o.value);msg(T.copied);}catch(e){o.focus();o.select();try{document.execCommand('copy')?msg(T.copied):msg(T.copy_fail);}catch(e2){msg(T.copy_fail);}}}
 function msg(t){document.getElementById('msg').textContent=t;}
-document.addEventListener('change',upd);upd();"""
+document.addEventListener('change',upd);upd();
+let Z=1;const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),bx=document.getElementById('lbbox');
+function fitW(){return Math.min(1,(bx.clientWidth-8)/li.naturalWidth);}
+function setZ(z,cx,cy){const ox=(bx.scrollLeft+(cx??bx.clientWidth/2))/li.width,oy=(bx.scrollTop+(cy??bx.clientHeight/2))/li.height;Z=Math.max(.05,Math.min(z,8));li.style.width=(li.naturalWidth*Z)+'px';bx.scrollLeft=ox*li.width-(cx??bx.clientWidth/2);bx.scrollTop=oy*li.height-(cy??bx.clientHeight/2);document.getElementById('lbz').textContent=Math.round(Z*100)+'%%';}
+function openLb(img){li.onload=()=>{setZ(fitW());bx.scrollTop=0;};li.src=img.src;document.getElementById('lbcap').textContent=img.alt||'';lb.classList.add('on');if(li.complete&&li.naturalWidth)li.onload();}
+function closeLb(){lb.classList.remove('on');li.removeAttribute('src');}
+document.querySelectorAll('.imgs img').forEach(i=>i.addEventListener('click',e=>{e.preventDefault();openLb(i);}));
+li.addEventListener('click',e=>{const f=fitW(),r=bx.getBoundingClientRect();setZ(Math.abs(Z-f)<1e-3?Math.max(1,f*2):f,e.clientX-r.left,e.clientY-r.top);});
+bx.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZ(Z*(e.deltaY<0?1.15:1/1.15),e.clientX-bx.getBoundingClientRect().left,e.clientY-bx.getBoundingClientRect().top);},{passive:false});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='+'||e.key==='=')setZ(Z*1.25);if(e.key==='-')setZ(Z/1.25);});"""
 
 
 def img_src(p, base, embed):
@@ -125,7 +139,12 @@ def build(items, title, t, embed):
     tj = json.dumps({k: t[k] for k in ("done", "none", "memo", "copied", "copy_fail")}, ensure_ascii=False)
     h.append(f'<h2>{e(t["collect_h"])}</h2><button onclick="collect()">{e(t["collect"])}</button> '
              f'<button onclick="copyOut()">{e(t["copy"])}</button> <span id="msg"></span>'
-             f'<textarea id="out"></textarea><script>{JS % tj}</script></body></html>')
+             f'<textarea id="out"></textarea>'
+             f'<div id="lb"><div id="lbbar"><span id="lbcap"></span><b id="lbz"></b>'
+             f'<button onclick="setZ(Z/1.25)">−</button><button onclick="setZ(Z*1.25)">+</button>'
+             f'<button onclick="setZ(fitW())">{e(t["fit"])}</button><button onclick="setZ(1)">100%</button>'
+             f'<button onclick="closeLb()">{e(t["close"])}</button></div><div id="lbbox"><img id="lbimg" alt=""></div></div>'
+             f'<script>{JS % tj}</script></body></html>')
     return "\n".join(h), missing
 
 
